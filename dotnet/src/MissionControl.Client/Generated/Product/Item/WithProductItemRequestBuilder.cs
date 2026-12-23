@@ -3,7 +3,6 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using MissionControl.Client.Generated.Product.Item.Attributes;
-using MissionControl.Client.Generated.Product.Item.RedemptionInstructions;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -20,11 +19,6 @@ namespace MissionControl.Client.Generated.Product.Item
         public global::MissionControl.Client.Generated.Product.Item.Attributes.AttributesRequestBuilder Attributes
         {
             get => new global::MissionControl.Client.Generated.Product.Item.Attributes.AttributesRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The redemptionInstructions property</summary>
-        public global::MissionControl.Client.Generated.Product.Item.RedemptionInstructions.RedemptionInstructionsRequestBuilder RedemptionInstructions
-        {
-            get => new global::MissionControl.Client.Generated.Product.Item.RedemptionInstructions.RedemptionInstructionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::MissionControl.Client.Generated.Product.Item.WithProductItemRequestBuilder"/> and sets the default values.

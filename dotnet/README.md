@@ -95,13 +95,18 @@ Console.WriteLine(response!.HasStock == true ? "In stock" : "Out of stock");
 
 ### Get redemption instructions
 
-Retrieve a product's redemption instructions (one entry per language) before placing an order.
+A product's redemption instructions are its attribute with the key `redemption-instructions`. You can read them, for one country and language, before placing an order. English is used when there is no text in that language. If there is no English text either, this returns none, while an order returns the text in another language.
 
 ```csharp
-var instructions = await client.Product[productId].RedemptionInstructions.GetAsync();
+var attributes = await client.Product[productId].Attributes.Resolved.GetAsync(request =>
+{
+    request.QueryParameters.CountryCode  = "NL";
+    request.QueryParameters.LanguageCode = "nl-NL";
+});
 
-foreach (var instruction in instructions!)
-    Console.WriteLine($"{instruction.LanguageCode}: {instruction.Text}");
+var instructions = attributes!.FirstOrDefault(attribute => attribute.Key == "redemption-instructions");
+
+Console.WriteLine(instructions?.Fact?.Text ?? "No redemption instructions in Dutch or English");
 ```
 
 ### Reserve → claim (place an order)
