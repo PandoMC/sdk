@@ -28,17 +28,19 @@ describe.skipIf(!!missingCredentials)("Product API (integration)", () => {
     expect(typeof result?.pageCount).toBe("number");
   });
 
-  it("redemptionInstructions returns a list", async (context) => {
+  it("attributes.resolved returns a list", async (context) => {
     const client = createClient();
 
     const products = await client.product.get();
     const productId = products?.result?.[0]?.id;
     if (!productId) context.skip("No products found in the configured environment.");
 
-    const instructions = await client.product.byProductId(productId!).redemptionInstructions.get();
+    const attributes = await client.product.byProductId(productId!).attributes.resolved.get({
+      queryParameters: { countryCode: "NL", languageCode: "nl-NL" },
+    });
 
-    // An empty list is valid: not every product has instructions assigned.
-    expect(Array.isArray(instructions)).toBe(true);
-    for (const instruction of instructions ?? []) expect(instruction.languageCode).toBeTruthy();
+    // An empty list is valid: not every product has attributes, such as redemption instructions.
+    expect(Array.isArray(attributes)).toBe(true);
+    for (const attribute of attributes ?? []) expect(attribute.definitionId).toBeTruthy();
   });
 });

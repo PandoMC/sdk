@@ -39,7 +39,7 @@ public class ProductTests(IntegrationTestFixture fixture) : IClassFixture<Integr
     }
 
     [Fact]
-    public async Task GetRedemptionInstructions_ReturnsList()
+    public async Task GetResolvedAttributes_ReturnsList()
     {
         var client = fixture.GetClient();
         var ct = TestContext.Current.CancellationToken;
@@ -49,10 +49,14 @@ public class ProductTests(IntegrationTestFixture fixture) : IClassFixture<Integr
 
         if (product?.Id is null) Assert.Skip("No products found in the configured environment.");
 
-        var instructions = await client.Product[product.Id.Value].RedemptionInstructions.GetAsync(cancellationToken: ct);
+        var attributes = await client.Product[product.Id.Value].Attributes.Resolved.GetAsync(request =>
+        {
+            request.QueryParameters.CountryCode = "NL";
+            request.QueryParameters.LanguageCode = "nl-NL";
+        }, ct);
 
-        // An empty list is valid: not every product has instructions assigned.
-        Assert.NotNull(instructions);
-        Assert.All(instructions, i => Assert.False(string.IsNullOrEmpty(i.LanguageCode)));
+        // An empty list is valid: not every product has attributes, such as redemption instructions.
+        Assert.NotNull(attributes);
+        Assert.All(attributes, attribute => Assert.NotNull(attribute.DefinitionId));
     }
 }

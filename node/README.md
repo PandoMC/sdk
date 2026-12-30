@@ -67,14 +67,16 @@ console.log(response?.hasStock ? "In stock" : "Out of stock");
 
 ### Get redemption instructions
 
-Retrieve a product's redemption instructions (one entry per language) before placing an order.
+A product's redemption instructions are its attribute with the key `redemption-instructions`. You can read them, for one country and language, before placing an order. English is used when there is no text in that language. If there is no English text either, this returns none, while an order returns the text in another language.
 
 ```ts
-const instructions = await client.product.byProductId(productId).redemptionInstructions.get();
+const attributes = await client.product.byProductId(productId).attributes.resolved.get({
+  queryParameters: { countryCode: "NL", languageCode: "nl-NL" },
+});
 
-for (const instruction of instructions ?? []) {
-  console.log(`${instruction.languageCode}: ${instruction.text}`);
-}
+const instructions = attributes?.find((attribute) => attribute.key === "redemption-instructions");
+
+console.log(instructions?.fact?.text ?? "No redemption instructions in Dutch or English");
 ```
 
 ### Reserve → claim (place an order)

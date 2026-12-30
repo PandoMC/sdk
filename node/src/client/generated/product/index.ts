@@ -22,7 +22,7 @@ export interface ProductRequestBuilder extends BaseRequestBuilder<ProductRequest
     get hasStock(): HasStockRequestBuilder;
     /**
      * Gets an item from the missioncontrol.client.Product.item collection
-     * @param productId The product ID returned by GET Product.
+     * @param productId Unique identifier of the item
      * @returns {WithProductItemRequestBuilder}
      */
      byProductId(productId: Guid) : WithProductItemRequestBuilder;

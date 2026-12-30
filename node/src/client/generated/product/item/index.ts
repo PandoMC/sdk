@@ -4,8 +4,6 @@
 // @ts-ignore
 import { AttributesRequestBuilderNavigationMetadata, AttributesRequestBuilderRequestsMetadata, type AttributesRequestBuilder } from './attributes/index.js';
 // @ts-ignore
-import { RedemptionInstructionsRequestBuilderRequestsMetadata, type RedemptionInstructionsRequestBuilder } from './redemptionInstructions/index.js';
-// @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata } from '@microsoft/kiota-abstractions';
 
 /**
@@ -16,10 +14,6 @@ export interface WithProductItemRequestBuilder extends BaseRequestBuilder<WithPr
      * The attributes property
      */
     get attributes(): AttributesRequestBuilder;
-    /**
-     * The redemptionInstructions property
-     */
-    get redemptionInstructions(): RedemptionInstructionsRequestBuilder;
 }
 /**
  * Uri template for the request builder.
@@ -32,9 +26,6 @@ export const WithProductItemRequestBuilderNavigationMetadata: Record<Exclude<key
     attributes: {
         requestsMetadata: AttributesRequestBuilderRequestsMetadata,
         navigationMetadata: AttributesRequestBuilderNavigationMetadata,
-    },
-    redemptionInstructions: {
-        requestsMetadata: RedemptionInstructionsRequestBuilderRequestsMetadata,
     },
 };
 /* tslint:enable */

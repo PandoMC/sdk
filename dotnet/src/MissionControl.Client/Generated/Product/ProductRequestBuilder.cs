@@ -25,7 +25,7 @@ namespace MissionControl.Client.Generated.Product
             get => new global::MissionControl.Client.Generated.Product.HasStock.HasStockRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the MissionControl.Client.Generated.Product.item collection</summary>
-        /// <param name="position">The product ID returned by GET Product.</param>
+        /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::MissionControl.Client.Generated.Product.Item.WithProductItemRequestBuilder"/></returns>
         public global::MissionControl.Client.Generated.Product.Item.WithProductItemRequestBuilder this[Guid position]
         {
@@ -37,7 +37,7 @@ namespace MissionControl.Client.Generated.Product
             }
         }
         /// <summary>Gets an item from the MissionControl.Client.Generated.Product.item collection</summary>
-        /// <param name="position">The product ID returned by GET Product.</param>
+        /// <param name="position">Unique identifier of the item</param>
         /// <returns>A <see cref="global::MissionControl.Client.Generated.Product.Item.WithProductItemRequestBuilder"/></returns>
         [Obsolete("This indexer is deprecated and will be removed in the next major version. Use the one with the typed parameter instead.")]
         public global::MissionControl.Client.Generated.Product.Item.WithProductItemRequestBuilder this[string position]
